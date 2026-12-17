@@ -45,6 +45,19 @@ variable "database_instance_availability_type" {
   default     = "REGIONAL"
 }
 
+variable "storage_retention_days" {
+  description = "Delete objects in the Langfuse storage bucket this many days after they were created, including noncurrent versions of the versioned bucket. Applies to the whole bucket: events, media and exports. Defaults to null, which keeps every object and leaves the bucket without a lifecycle rule. Langfuse re-reads raw events to retry failed ingestion, so do not set it shorter than you need for that (Langfuse Cloud uses 30 days)."
+  type        = number
+  default     = null
+
+  validation {
+    # Ternary instead of ||: Terraform 1.3 does not short-circuit logical
+    # operators, so a comparison against the null default would error.
+    condition     = var.storage_retention_days == null ? true : var.storage_retention_days >= 1
+    error_message = "storage_retention_days must be at least 1, or null to keep every object."
+  }
+}
+
 variable "database_transaction_log_retention_days" {
   description = "Days of transaction logs retained for point-in-time recovery. Only applies while database_pitr_enabled is true. Defaults to the edition maximum-compatible value: 14 for ENTERPRISE_PLUS (the Cloud SQL default), 7 for ENTERPRISE (its allowed maximum)."
   type        = number
