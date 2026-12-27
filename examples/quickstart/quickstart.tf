@@ -23,11 +23,11 @@ module "langfuse" {
   cache_memory_size_gb = 1
 
   # Optional: Configure the Langfuse Helm chart version
-  langfuse_chart_version = "2.4.1"
+  langfuse_chart_version = "2.4.3"
 
   # Optional: Pin the Langfuse application version (defaults to the latest
   # release at the time this module version was published)
-  app_version = "4.101.0"
+  app_version = "4.106.0"
 }
 
 provider "kubernetes" {
